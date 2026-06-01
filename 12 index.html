@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企業ガチャ図鑑</title>
+</head>
+<body>
+  <h1>企業ガチャ図鑑</h1>
+  <p>無料ガチャで企業について学ぼう！</p>
+
+  <button onclick="drawGacha()">1回ガチャ</button>
+
+  <div id="result"></div>
+
+  <script>
+    const companies = [
+      {
+        name: "日機装",
+        rarity: "SSR",
+        industry: "精密機器・医療・航空関連",
+        text: "特殊ポンプ、医療機器、航空機部品などで強みを持つ企業。BtoB企業の代表例として学べます。"
+      },
+      {
+        name: "SMC",
+        rarity: "SSR",
+        industry: "自動制御機器",
+        text: "工場の自動化に使われる空気圧制御機器で強い企業。製造業を裏側から支えています。"
+      },
+      {
+        name: "村田製作所",
+        rarity: "SR",
+        industry: "電子部品",
+        text: "スマホや自動車に使われる電子部品を作る企業。部品メーカーの強さを学べます。"
+      },
+      {
+        name: "トヨタ自動車",
+        rarity: "SR",
+        industry: "自動車",
+        text: "日本を代表する自動車メーカー。改善・品質管理・生産方式が強みです。"
+      },
+      {
+        name: "ヤマト運輸",
+        rarity: "R",
+        industry: "物流",
+        text: "宅配便で有名な物流企業。EC社会や生活インフラを支えています。"
+      },
+      {
+        name: "建設業界",
+        rarity: "N",
+        industry: "建設・インフラ",
+        text: "住宅、道路、橋などを作る業界。成果が形に残る仕事として学べます。"
+      }
+    ];
+
+    function drawGacha() {
+      const randomIndex = Math.floor(Math.random() * companies.length);
+      const company = companies[randomIndex];
+
+      document.getElementById("result").innerHTML = `
+        <h2>${company.rarity} ${company.name}</h2>
+        <p><strong>業界：</strong>${company.industry}</p>
+        <p>${company.text}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
